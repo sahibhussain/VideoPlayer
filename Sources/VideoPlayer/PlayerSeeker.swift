@@ -15,16 +15,16 @@ import UIKit
 //let lineWidth = 1.0 as CGFloat
 //let animationDuration = 2.0 as Double
 
-protocol SHPlayerSeekerDelegate {
+protocol PlayerSeekerDelegate {
     func didStartMoveSeeker()
     func didEndMoveSeeker(completion: @escaping (_ success:Bool) -> Void)
     func didSingleTouchRecivedOnBar()
     func didTouchesENDAtMAXValue()
 }
 
-public class SHPlayerSeeker: UIControl {
+public class PlayerSeeker: UIControl {
     
-    var delegate : SHPlayerSeekerDelegate?
+    var delegate : PlayerSeekerDelegate?
     
     private let trackView = UIView()
     private let thumbLayer = SeekerThumbLayer()
@@ -241,7 +241,7 @@ public class SHPlayerSeeker: UIControl {
     
 }
 
-extension SHPlayerSeeker {
+extension PlayerSeeker {
     
     func boundValue(value: Double, toLowerValue lowerValue: Double, upperValue: Double) -> Double {
         return min(max(value, lowerValue), upperValue)
@@ -294,6 +294,6 @@ extension SHPlayerSeeker {
 
 class SeekerThumbLayer: CALayer {
     var highlighted = false
-    weak var seekerSlider: SHPlayerSeeker?
+    weak var seekerSlider: PlayerSeeker?
 }
 

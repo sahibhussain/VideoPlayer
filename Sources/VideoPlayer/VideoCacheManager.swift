@@ -8,9 +8,9 @@
 import Foundation
 import AVFoundation
 
-public class SHVideoCacheManager {
+public class VideoCacheManager {
     
-    public static let shared = SHVideoCacheManager()
+    public static let shared = VideoCacheManager()
     public static var DEFAULT_CACHED_VIDEO_LIMIT = 10
     
     private var assets: [Any] = []
@@ -33,8 +33,8 @@ public class SHVideoCacheManager {
         let assetDict = [url.absoluteString: asset] as [String: Any]
         assets.append(assetDict)
 
-        if assets.count > SHVideoCacheManager.DEFAULT_CACHED_VIDEO_LIMIT {
-            let count = assets.count - SHVideoCacheManager.DEFAULT_CACHED_VIDEO_LIMIT
+        if assets.count > VideoCacheManager.DEFAULT_CACHED_VIDEO_LIMIT {
+            let count = assets.count - VideoCacheManager.DEFAULT_CACHED_VIDEO_LIMIT
             assets.removeFirst(count)
         }
         

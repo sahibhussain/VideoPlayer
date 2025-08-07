@@ -30,7 +30,7 @@ extension Double {
 }
 
 
-public class SHVideoPlayer: UIView {
+public class VideoPlayer: UIView {
     
     private let logger = Logger(subsystem: "", category: "SHVideoPlayer")
     
@@ -182,7 +182,7 @@ public class SHVideoPlayer: UIView {
 }
 
 // MARK: initialise player
-public extension SHVideoPlayer {
+public extension VideoPlayer {
     
     var player: AVPlayer? {
         get {
@@ -230,12 +230,12 @@ public extension SHVideoPlayer {
         }
         
         var asset = AVAsset(url: url)
-        if let cachedAsset = SHVideoCacheManager.shared.fetchAsset(for: url) {
+        if let cachedAsset = VideoCacheManager.shared.fetchAsset(for: url) {
             logger.info("asset found in cache")
             asset = cachedAsset
         }else {
             logger.info("asset caching")
-            SHVideoCacheManager.shared.addAsset(for: url, asset: asset)
+            VideoCacheManager.shared.addAsset(for: url, asset: asset)
         }
         
         let currentItem = AVPlayerItem(asset: asset)
@@ -259,7 +259,7 @@ public extension SHVideoPlayer {
 }
 
 // MARK: manuplate player
-public extension SHVideoPlayer {
+public extension VideoPlayer {
     
     func play() {
         
@@ -268,7 +268,7 @@ public extension SHVideoPlayer {
         
     }
     
-    func pause(_ reason: SHVideoPlayer.PausedReason) {
+    func pause(_ reason: VideoPlayer.PausedReason) {
         pausedReason = reason
         player?.pause()
         
@@ -297,7 +297,7 @@ public extension SHVideoPlayer {
 
 
 // MARK: observers
-public extension SHVideoPlayer {
+public extension VideoPlayer {
     
     func observe(playerItem: AVPlayerItem?) {
         
@@ -402,9 +402,9 @@ public extension SHVideoPlayer {
     
 }
 
-extension SHVideoPlayer.State: Equatable {
+extension VideoPlayer.State: Equatable {
     
-    public static func == (lhs: SHVideoPlayer.State, rhs: SHVideoPlayer.State) -> Bool {
+    public static func == (lhs: VideoPlayer.State, rhs: VideoPlayer.State) -> Bool {
         switch (lhs, rhs) {
         case (.none, .none):
             return true

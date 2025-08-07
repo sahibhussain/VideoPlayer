@@ -1,7 +1,7 @@
 import XCTest
-@testable import SHVideoPlayer
+@testable import VideoPlayer
 
-final class SHVideoPlayerTests: XCTestCase {
+final class VideoPlayerTests: XCTestCase {
     func testExample() throws {
         // XCTest Documentation
         // https://developer.apple.com/documentation/xctest

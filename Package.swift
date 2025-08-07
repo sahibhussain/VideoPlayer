@@ -10,23 +10,23 @@
 import PackageDescription
 
 let package = Package(
-    name: "SHVideoPlayer",
+    name: "VideoPlayer",
     platforms: [
         .iOS(.v15)
     ],
     products: [
         // Products define the executables and libraries a package produces, making them visible to other packages.
         .library(
-            name: "SHVideoPlayer",
-            targets: ["SHVideoPlayer"]),
+            name: "VideoPlayer",
+            targets: ["VideoPlayer"]),
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
         // Targets can depend on other targets in this package and products from dependencies.
         .target(
-            name: "SHVideoPlayer"),
+            name: "VideoPlayer"),
         .testTarget(
-            name: "SHVideoPlayerTests",
-            dependencies: ["SHVideoPlayer"]),
+            name: "VideoPlayerTests",
+            dependencies: ["VideoPlayer"]),
     ]
 )
